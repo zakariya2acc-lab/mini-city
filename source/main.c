@@ -1,7 +1,7 @@
 
 #include <nds.h>
 #include <stdio.h>
-
+#include "roads.h"
 #include "buildings.h"
 
 #define GRID_WIDTH  32
@@ -62,7 +62,7 @@ int main(void)
 
     clearGrid();
     buildingsInit();
-
+roadsInit();
     // Test the map
     setTile(5, 5, TILE_HOUSE);
     setTile(15, 10, TILE_DESTINATION);
@@ -87,7 +87,9 @@ int main(void)
 
     buildingAdd(25, 10, BUILDING_DOUBLE,
                 COLOR_GREEN, COLOR_YELLOW);
-
+roadAdd(6, 5, ROAD_HORIZONTAL);
+roadAdd(7, 5, ROAD_HORIZONTAL);
+roadAdd(8, 5, ROAD_HORIZONTAL);
     Building* house = buildingGet(0);
     Building* square = buildingGet(1);
     Building* circle = buildingGet(2);
@@ -137,7 +139,13 @@ int main(void)
     printf("Trees: %d\n", countTiles(TILE_TREE));
     printf("Water: %d\n", countTiles(TILE_WATER));
     printf("Mountains: %d\n", countTiles(TILE_MOUNTAIN));
+printf("\nROAD ENGINE\n");
+printf("Road tiles: %d\n", roadCount());
 
+if (roadsConnect(6, 5, 7, 5))
+    printf("Road connection: OK\n");
+else
+    printf("Road connection: FAILED\n");
     while (1)
     {
         swiWaitForVBlank();
