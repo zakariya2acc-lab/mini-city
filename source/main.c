@@ -2,6 +2,8 @@
 #include <nds.h>
 #include <stdio.h>
 
+#include "buildings.h"
+
 #define GRID_WIDTH  32
 #define GRID_HEIGHT 24
 
@@ -38,15 +40,6 @@ void setTile(int x, int y, TileType type)
     cityGrid[y][x] = type;
 }
 
-TileType getTile(int x, int y)
-{
-    if (x < 0 || x >= GRID_WIDTH ||
-        y < 0 || y >= GRID_HEIGHT)
-        return TILE_EMPTY;
-
-    return cityGrid[y][x];
-}
-
 int countTiles(TileType type)
 {
     int count = 0;
@@ -68,47 +61,82 @@ int main(void)
     consoleDemoInit();
 
     clearGrid();
+    buildingsInit();
 
-    // Test buildings and roads
+    // Test the map
     setTile(5, 5, TILE_HOUSE);
     setTile(15, 10, TILE_DESTINATION);
+
     setTile(6, 5, TILE_ROAD);
     setTile(7, 5, TILE_ROAD);
     setTile(8, 5, TILE_ROAD);
+
     setTile(20, 15, TILE_TREE);
     setTile(21, 15, TILE_WATER);
     setTile(22, 15, TILE_MOUNTAIN);
 
+    // Create buildings
+    buildingAdd(5, 5, BUILDING_HOUSE,
+                COLOR_RED, COLOR_RED);
+
+    buildingAdd(15, 10, BUILDING_SQUARE,
+                COLOR_RED, COLOR_RED);
+
+    buildingAdd(20, 10, BUILDING_CIRCLE,
+                COLOR_BLUE, COLOR_BLUE);
+
+    buildingAdd(25, 10, BUILDING_DOUBLE,
+                COLOR_GREEN, COLOR_YELLOW);
+
+    Building* house = buildingGet(0);
+    Building* square = buildingGet(1);
+    Building* circle = buildingGet(2);
+    Building* doubleBuilding = buildingGet(3);
+
     printf("MINI CITY\n");
     printf("====================\n\n");
 
-    printf("GRID ENGINE TEST\n\n");
-
+    printf("GRID ENGINE\n");
     printf("Grid: %d x %d\n",
            GRID_WIDTH, GRID_HEIGHT);
 
-    printf("Total cells: %d\n",
+    printf("Cells: %d\n",
            GRID_WIDTH * GRID_HEIGHT);
 
-    printf("\nBUILDINGS\n");
-    printf("Houses: %d\n",
-           countTiles(TILE_HOUSE));
+    printf("\nBUILDING SYSTEM\n");
+    printf("Buildings: %d\n", buildingCount());
 
-    printf("Destinations: %d\n",
-           countTiles(TILE_DESTINATION));
+    if (house)
+    {
+        printf("\nHOUSE\n");
+        printf("Position: %d,%d\n", house->x, house->y);
+        printf("Cars: %d\n", house->carCount);
+        printf("Color: RED\n");
+    }
 
-    printf("\nENVIRONMENT\n");
-    printf("Roads: %d\n",
-           countTiles(TILE_ROAD));
+    if (square)
+    {
+        printf("\nSQUARE DESTINATION\n");
+        printf("Pins limit: %d\n", square->pinLimit);
+    }
 
-    printf("Trees: %d\n",
-           countTiles(TILE_TREE));
+    if (circle)
+    {
+        printf("\nCIRCLE DESTINATION\n");
+        printf("Pins limit: %d\n", circle->pinLimit);
+    }
 
-    printf("Water: %d\n",
-           countTiles(TILE_WATER));
+    if (doubleBuilding)
+    {
+        printf("\nDOUBLE DESTINATION\n");
+        printf("Colors: GREEN + YELLOW\n");
+    }
 
-    printf("Mountains: %d\n",
-           countTiles(TILE_MOUNTAIN));
+    printf("\nMAP TEST\n");
+    printf("Roads: %d\n", countTiles(TILE_ROAD));
+    printf("Trees: %d\n", countTiles(TILE_TREE));
+    printf("Water: %d\n", countTiles(TILE_WATER));
+    printf("Mountains: %d\n", countTiles(TILE_MOUNTAIN));
 
     while (1)
     {
