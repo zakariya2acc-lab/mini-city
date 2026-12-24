@@ -1,0 +1,29 @@
+
+name: Build MINI CITY
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Build Nintendo DS ROM
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            skylyrac/blocksds:slim-latest \
+            bash -c "make"
+
+      - name: Upload NDS game
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-city-nds
+          path: "*.nds"
