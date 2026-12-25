@@ -64,7 +64,7 @@ int main(void)
     clearGrid();
     buildingsInit();
 roadsInit();
-vehiclesInit();
+
     // Test the map
     setTile(5, 5, TILE_HOUSE);
     setTile(15, 10, TILE_DESTINATION);
@@ -89,6 +89,7 @@ vehiclesInit();
 
     buildingAdd(25, 10, BUILDING_DOUBLE,
                 COLOR_GREEN, COLOR_YELLOW);
+                vehiclesInit();
 roadAdd(6, 5, ROAD_HORIZONTAL);
 roadAdd(7, 5, ROAD_HORIZONTAL);
 roadAdd(8, 5, ROAD_HORIZONTAL);
