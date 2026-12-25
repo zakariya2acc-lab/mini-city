@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "roads.h"
 #include "buildings.h"
+#include "vehicles.h"
 
 #define GRID_WIDTH  32
 #define GRID_HEIGHT 24
