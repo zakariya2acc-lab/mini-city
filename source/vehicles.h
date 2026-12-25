@@ -2,6 +2,7 @@
 #define VEHICLES_H
 
 #include "buildings.h"
+#include "roads.h"
 
 #define MAX_CARS (MAX_BUILDINGS * HOUSE_CARS)
 #define MAX_VEHICLE_PATH MAX_ROAD_TILES
