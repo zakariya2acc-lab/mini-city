@@ -64,6 +64,7 @@ int main(void)
     clearGrid();
     buildingsInit();
 roadsInit();
+vehiclesInit();
     // Test the map
     setTile(5, 5, TILE_HOUSE);
     setTile(15, 10, TILE_DESTINATION);
@@ -148,9 +149,13 @@ if (roadsConnect(6, 5, 7, 5))
 else
     printf("Road connection: FAILED\n");
     while (1)
-    {
-        swiWaitForVBlank();
-    }
+{
+    swiWaitForVBlank();
+
+    scanKeys();
+
+    vehiclesUpdate();
+}
 
     return 0;
 }
